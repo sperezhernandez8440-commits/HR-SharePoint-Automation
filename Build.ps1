@@ -1,5 +1,14 @@
 $employees = Import-Csv "$PSScriptRoot/employees.csv"
 
+# Identify duplicate employee IDs
+
+$duplicateIDs = @(
+    $employees |
+    Group-Object EmployeeID |
+    Where-Object { $_.Count -gt 1 } |
+    Select-Object -ExpandProperty Name
+)
+
 $root = "$PSScriptRoot/Practice"
 
 $logFolder = "$root/AuditLogs"
@@ -32,7 +41,45 @@ $report = foreach ($employee in $employees) {
     $foldersCreated = 0
     $errorMessage = ""
 
-    if ($employee.Status -eq "Active") {
+    # Employee data validation
+
+$validationErrors = @()
+
+if ($employee.EmployeeID -notmatch '^[0-9]{4}$') {
+    $validationErrors += "Invalid Employee ID"
+}
+
+if ([string]::IsNullOrWhiteSpace($employee.FirstName)) {
+    $validationErrors += "Missing First Name"
+}
+
+if ([string]::IsNullOrWhiteSpace($employee.LastName)) {
+    $validationErrors += "Missing Last Name"
+}
+
+if ([string]::IsNullOrWhiteSpace($employee.Department)) {
+    $validationErrors += "Missing Department"
+}
+
+if ($employee.Status -notin @("Active", "Inactive")) {
+    $validationErrors += "Invalid Employment Status"
+}
+
+if ($employee.EmployeeID -in $duplicateIDs) {
+    $validationErrors += "Duplicate Employee ID"
+}
+
+  if ($validationErrors.Count -gt 0) {
+
+    $result = "Validation Failed"
+
+    $errorMessage = $validationErrors -join " | "
+
+    Write-Host "Validation Failed: $folderName" -ForegroundColor Magenta
+
+    Write-Host $errorMessage -ForegroundColor Red
+
+} elseif ($employee.Status -eq "Active") {
 
         try {
 
@@ -137,3 +184,11 @@ Write-Host "New employee folders: $created" -ForegroundColor Green
 Write-Host "Existing folders: $existing" -ForegroundColor Yellow
 Write-Host "Employees skipped: $skipped" -ForegroundColor Red
 Write-Host "Processing errors: $errors" -ForegroundColor Red
+
+$failedValidation = @(
+    $report | Where-Object {
+        $_.Result -eq "Validation Failed"
+    }
+).Count
+
+Write-Host "Validation failures: $failedValidation" -ForegroundColor Magenta

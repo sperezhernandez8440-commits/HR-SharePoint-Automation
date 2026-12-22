@@ -12,3 +12,11 @@ EmployeeID,FirstName,LastName,Department,Status
 1011,Robert,Smith,Engineering,Active
 1012,Amanda,Woods,Human Resources,Active
 1013,Tom,Morello,Manufacturing,Inactive
+1014,Robert,Jackson,Engineering,Active
+1015,,Smith,Operations,Active
+1016,Jennifer,,Finance,Active
+1017,Michael,Garcia,,Active
+1018,David,Wilson,Engineering,Unknown
+ABC1,Daniel,Martinez,Operations,Active
+1019,Sarah,Johnson,Finance,Active
+1019,Carlos,Lopez,Manufacturing,Active
