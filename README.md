@@ -1,5 +1,11 @@
 # HR Employee Document Automation
 
+[![HR Automation CI](https://github.com/sperezhernandez8440-commits/HR-SharePoint-Automation/actions/workflows/tests.yml/badge.svg)](https://github.com/sperezhernandez8440-commits/HR-SharePoint-Automation/actions/workflows/tests.yml)
+
+![PowerShell](https://img.shields.io/badge/PowerShell-7-blue)
+![Testing](https://img.shields.io/badge/Testing-Pester-purple)
+![Platform](https://img.shields.io/badge/Platform-GitHub%20Actions-black)
+
 ## Project Overview
 
 This project demonstrates how PowerShell can automate
@@ -102,15 +108,26 @@ Results represent a repeated execution using sample data.
 - Historical logging
 - Version control
 
+## Automated Testing and Quality Assurance
+
+- 11 automated tests using Pester
+- Continuous Integration using GitHub Actions
+- Employee data validation
+- Duplicate employee ID detection
+- Automated regression testing
+- Isolated testing environments
+- Exception handling and error reporting
+- Historical audit logging
+
 ## Future Development
 
-- Employee data validation
-- Automated testing with Pester
-- GitHub Actions CI/CD
 - SharePoint Online integration
-- PnP PowerShell
+- PnP PowerShell automation
 - Microsoft Entra ID authentication
+- Microsoft Graph API integration
 - Role-based access controls
+- Automated document uploads
+- Interactive HR analytics dashboard
 
 ## Data Privacy
 
