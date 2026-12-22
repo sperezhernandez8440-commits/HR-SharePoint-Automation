@@ -1,0 +1,42 @@
+name: HR Automation CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Pester
+        shell: pwsh
+        run: |
+          Install-Module Pester -RequiredVersion 6.3.0 -Force -Scope CurrentUser
+
+      - name: Execute automated tests
+        shell: pwsh
+        run: |
+          Import-Module Pester -RequiredVersion 6.3.0
+          $results = Invoke-Pester -Path ./Build.Tests.ps1 -Output Detailed -PassThru
+
+          if ($results.Result -ne "Passed" -or $results.TotalCount -eq 0) {
+              throw "Automated testing failed."
+          }
+
+          Write-Host "All tests passed successfully."
