@@ -1,0 +1,5 @@
+Practice/
+.DS_Store
+.env
+*.pfx
+*.pemS

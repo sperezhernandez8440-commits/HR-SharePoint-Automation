@@ -1,0 +1,14 @@
+EmployeeID,FirstName,LastName,Department,Status
+1001,James,Wilson,Engineering,Active
+1002,Maria,Garcia,Human Resources,Active
+1003,David,Lopez,Operations,Active
+1004,Sarah,Johnson,Finance,Active
+1005,Michael,Brown,Manufacturing,Active
+1006,Jessica,Davis,Engineering,Inactive
+1007,Daniel,Martinez,Operations,Active
+1008,Ashley,Taylor,Human Resources,Active
+1009,Carlos,Ramirez,Manufacturing,Active
+1010,Emily,Anderson,Finance,Inactive
+1011,Robert,Smith,Engineering,Active
+1012,Amanda,Woods,Human Resources,Active
+1013,Tom,Morello,Manufacturing,Inactive
